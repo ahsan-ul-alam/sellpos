@@ -5,7 +5,15 @@ import Icon from '@/components/Icon.vue';
 import StoreLogo from '@/components/StoreLogo.vue';
 
 const page = usePage();
-const form = useForm({ email: '', password: '', remember: true });
+
+/** The seeded admin account (see DatabaseSeeder), offered on the demo. */
+const DEMO_LOGIN = { email: 'admin@store.test', password: 'password' };
+
+const form = useForm({
+    email: page.props.demo ? DEMO_LOGIN.email : '',
+    password: page.props.demo ? DEMO_LOGIN.password : '',
+    remember: true,
+});
 const showPassword = ref(false);
 
 const features = [
@@ -95,6 +103,29 @@ function submit() {
                     <p class="mt-1 text-sm text-slate-500">
                         Use your staff account to open the till.
                     </p>
+                    <div
+                        v-if="page.props.demo"
+                        class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+                    >
+                        <p class="font-semibold">
+                            Demo login (already filled in)
+                        </p>
+                        <p class="mt-1">
+                            Email:
+                            <span class="font-mono">{{
+                                DEMO_LOGIN.email
+                            }}</span>
+                            <br />
+                            Password:
+                            <span class="font-mono">{{
+                                DEMO_LOGIN.password
+                            }}</span>
+                        </p>
+                        <p class="mt-1 text-xs">
+                            This demo is read-only: you can look around but not
+                            change anything.
+                        </p>
+                    </div>
 
                     <form class="mt-6 space-y-4" @submit.prevent="submit">
                         <div>

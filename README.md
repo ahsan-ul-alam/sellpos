@@ -428,5 +428,6 @@ node_modules/.bin/vp build           # production assets
 
 - Money is stored as decimal with 2 places.
 - The timezone is set by `APP_TIMEZONE` in `.env` (default `Asia/Dhaka`).
+- **Demo mode:** set `DEMO=true` in `.env` to make the app read-only for a public demo. Every add, edit and delete is refused with a message, a banner shows on every page, and the login page fills in the demo account. Signing in and out still work. Run `php artisan config:clear` after changing it. The check lives in `app/Http/Middleware/BlockWritesInDemo.php`.
 - Uploaded photos and the logo are stored on the `public` disk under `storage/app/public/`, in the `products/` and `branding/` folders.
 # sellpos

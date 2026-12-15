@@ -214,6 +214,15 @@ onUnmounted(stopListening);
             <header
                 class="sticky top-0 z-20 border-b border-slate-200 bg-panel print:hidden"
             >
+                <div
+                    v-if="page.props.demo"
+                    class="flex items-center justify-center gap-2 bg-amber-500 px-3 py-1.5 text-center text-xs font-semibold text-slate-950"
+                    role="status"
+                >
+                    <Icon name="alert" :size="14" />
+                    Demo mode: look around freely. Adding, editing and deleting
+                    are turned off.
+                </div>
                 <div class="flex h-16 items-center gap-3 px-3 sm:px-5">
                     <button
                         class="btn btn-ghost size-9 px-0 lg:hidden"

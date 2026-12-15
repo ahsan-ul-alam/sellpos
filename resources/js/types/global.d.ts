@@ -19,6 +19,8 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
+            /** True when DEMO=true: the app is read-only. */
+            demo: boolean;
             auth: Auth;
             store: StoreSettings;
             flash: Flash;
