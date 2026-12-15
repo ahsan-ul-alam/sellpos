@@ -1,0 +1,117 @@
+<script setup lang="ts">
+import {
+    ArrowLeft,
+    ArrowRight,
+    Banknote,
+    Barcode,
+    Calendar,
+    Camera,
+    ChartColumnBig,
+    Check,
+    ChevronRight,
+    CircleHelp,
+    ClipboardList,
+    Clock,
+    CreditCard,
+    HandCoins,
+    ImagePlus,
+    Landmark,
+    LayoutDashboard,
+    LayoutGrid,
+    LogOut,
+    Menu,
+    Minus,
+    Package,
+    PackagePlus,
+    Pause,
+    Percent,
+    Pencil,
+    Plus,
+    Printer,
+    History,
+    Maximize2,
+    ReceiptText,
+    ScanBarcode,
+    Search,
+    Settings,
+    ShoppingCart,
+    Smartphone,
+    Sparkles,
+    Store,
+    Tags,
+    Trash2,
+    TrendingUp,
+    TriangleAlert,
+    Truck,
+    UserPlus,
+    Users,
+    Wallet,
+    X,
+} from '@lucide/vue';
+import type { Component } from 'vue';
+
+const props = withDefaults(
+    defineProps<{ name: string; size?: number; stroke?: number }>(),
+    { size: 18, stroke: 2 },
+);
+
+// Names used across the app, mapped to Lucide icons.
+const icons: Record<string, Component> = {
+    home: LayoutDashboard,
+    pos: ScanBarcode,
+    receipt: ReceiptText,
+    clipboard: ClipboardList,
+    users: Users,
+    'user-plus': UserPlus,
+    wallet: Wallet,
+    box: Package,
+    'box-plus': PackagePlus,
+    truck: Truck,
+    cash: Banknote,
+    coins: HandCoins,
+    card: CreditCard,
+    mobile: Smartphone,
+    bank: Landmark,
+    chart: ChartColumnBig,
+    trend: TrendingUp,
+    cog: Settings,
+    logout: LogOut,
+    plus: Plus,
+    minus: Minus,
+    x: X,
+    search: Search,
+    trash: Trash2,
+    edit: Pencil,
+    print: Printer,
+    alert: TriangleAlert,
+    check: Check,
+    menu: Menu,
+    arrow: ArrowRight,
+    chevron: ChevronRight,
+    back: ArrowLeft,
+    calendar: Calendar,
+    clock: Clock,
+    barcode: Barcode,
+    camera: Camera,
+    cart: ShoppingCart,
+    image: ImagePlus,
+    sparkles: Sparkles,
+    store: Store,
+    tags: Tags,
+    grid: LayoutGrid,
+    pause: Pause,
+    percent: Percent,
+    recall: History,
+    expand: Maximize2,
+};
+</script>
+
+<template>
+    <component
+        :is="icons[props.name] ?? CircleHelp"
+        :size="props.size"
+        :stroke-width="props.stroke"
+        aria-hidden="true"
+        class="shrink-0"
+    />
+</template>

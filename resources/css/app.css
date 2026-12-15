@@ -1,0 +1,412 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme inline {
+    --font-sans:
+        Inter, 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+/*
+ * Dark navy theme.
+ *
+ * The "slate" scale is a navy scale that runs from dark (50, the page) to
+ * light (900, the main text), so the same utility classes read correctly on a
+ * dark screen. "panel" is the surface of cards and bars. 950 is the darkest
+ * navy, for the sidebar. Status colours are re-tuned: 50-200 are translucent
+ * tints, 600 is the solid fill, 700-800 are light text for use on tints.
+ */
+@theme {
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25);
+    --shadow-lift: 0 12px 32px -8px rgb(0 0 0 / 0.55);
+
+    --color-panel: #1f2737;
+
+    --color-slate-50: #161d2a;
+    --color-slate-100: #262f40;
+    --color-slate-200: #313b4e;
+    --color-slate-300: #3d4860;
+    --color-slate-400: #6c7890;
+    --color-slate-500: #8f9aae;
+    --color-slate-600: #aab3c3;
+    --color-slate-700: #c7ced9;
+    --color-slate-800: #dfe3ea;
+    --color-slate-900: #f1f3f7;
+    --color-slate-950: #111723;
+
+    --color-indigo-50: rgb(59 130 246 / 0.14);
+    --color-indigo-100: rgb(59 130 246 / 0.24);
+    --color-indigo-200: rgb(59 130 246 / 0.4);
+    --color-indigo-300: #93c5fd;
+    --color-indigo-400: #60a5fa;
+    --color-indigo-500: #3b82f6;
+    --color-indigo-600: #2d6be0;
+    --color-indigo-700: #9cc3ff;
+    --color-indigo-800: #bfd8ff;
+
+    --color-blue-50: rgb(59 130 246 / 0.14);
+    --color-blue-100: rgb(59 130 246 / 0.24);
+    --color-blue-200: rgb(59 130 246 / 0.4);
+    --color-blue-600: #3b82f6;
+    --color-blue-700: #9cc3ff;
+
+    --color-sky-50: rgb(14 165 233 / 0.14);
+    --color-sky-600: #0ea5e9;
+    --color-sky-700: #7dd3fc;
+
+    --color-emerald-50: rgb(34 197 94 / 0.13);
+    --color-emerald-100: rgb(34 197 94 / 0.22);
+    --color-emerald-200: rgb(34 197 94 / 0.38);
+    --color-emerald-400: #4ade80;
+    --color-emerald-500: #2fc768;
+    --color-emerald-600: #22b45a;
+    --color-emerald-700: #7ee2a4;
+    --color-emerald-800: #b4f0ca;
+
+    --color-amber-50: rgb(245 158 11 / 0.13);
+    --color-amber-100: rgb(245 158 11 / 0.24);
+    --color-amber-200: rgb(245 158 11 / 0.4);
+    --color-amber-500: #f59e0b;
+    --color-amber-600: #f6a823;
+    --color-amber-700: #fbc65a;
+    --color-amber-800: #fcd98b;
+
+    --color-red-50: rgb(239 68 68 / 0.13);
+    --color-red-100: rgb(239 68 68 / 0.22);
+    --color-red-200: rgb(239 68 68 / 0.4);
+    --color-red-400: #f87171;
+    --color-red-600: #ef4f4f;
+    --color-red-700: #fb8f8f;
+    --color-red-800: #fdb4b4;
+}
+
+/*
+ * Themes. Navy (above) is the default; each theme below swaps the surface
+ * scale and the accent ("indigo" is the accent everywhere in the app).
+ */
+html[data-theme='forest'] {
+    --color-panel: #17221e;
+    --color-slate-50: #0f1815;
+    --color-slate-100: #1c2924;
+    --color-slate-200: #27362f;
+    --color-slate-300: #33453c;
+    --color-slate-400: #61776b;
+    --color-slate-500: #8a9d93;
+    --color-slate-600: #a9b9b0;
+    --color-slate-700: #c6d3cc;
+    --color-slate-800: #dfe7e2;
+    --color-slate-900: #f0f5f2;
+    --color-slate-950: #0a110e;
+
+    --color-indigo-50: rgb(16 185 129 / 0.14);
+    --color-indigo-100: rgb(16 185 129 / 0.24);
+    --color-indigo-200: rgb(16 185 129 / 0.4);
+    --color-indigo-300: #6ee7b7;
+    --color-indigo-400: #34d399;
+    --color-indigo-500: #10b981;
+    --color-indigo-600: #0b9a6a;
+    --color-indigo-700: #8ff0c6;
+    --color-indigo-800: #c0f7df;
+}
+
+html[data-theme='ocean'] {
+    --color-panel: #12272f;
+    --color-slate-50: #0b1c22;
+    --color-slate-100: #18333d;
+    --color-slate-200: #21414c;
+    --color-slate-300: #2c515e;
+    --color-slate-400: #5a808e;
+    --color-slate-500: #84a7b4;
+    --color-slate-600: #a6c2cc;
+    --color-slate-700: #c4d9e0;
+    --color-slate-800: #dde9ed;
+    --color-slate-900: #eff6f8;
+    --color-slate-950: #071419;
+
+    --color-indigo-50: rgb(6 182 212 / 0.15);
+    --color-indigo-100: rgb(6 182 212 / 0.26);
+    --color-indigo-200: rgb(6 182 212 / 0.42);
+    --color-indigo-300: #67e8f9;
+    --color-indigo-400: #22d3ee;
+    --color-indigo-500: #06b6d4;
+    --color-indigo-600: #0891b2;
+    --color-indigo-700: #8eeefc;
+    --color-indigo-800: #c2f6fd;
+}
+
+html[data-theme='espresso'] {
+    --color-panel: #29211c;
+    --color-slate-50: #1d1814;
+    --color-slate-100: #332923;
+    --color-slate-200: #40342c;
+    --color-slate-300: #4f4036;
+    --color-slate-400: #85725f;
+    --color-slate-500: #a8957f;
+    --color-slate-600: #c2b19d;
+    --color-slate-700: #d9cbb9;
+    --color-slate-800: #ebe1d4;
+    --color-slate-900: #f7f1ea;
+    --color-slate-950: #15110e;
+
+    --color-indigo-50: rgb(249 115 22 / 0.15);
+    --color-indigo-100: rgb(249 115 22 / 0.26);
+    --color-indigo-200: rgb(249 115 22 / 0.42);
+    --color-indigo-300: #fdba74;
+    --color-indigo-400: #fb923c;
+    --color-indigo-500: #f97316;
+    --color-indigo-600: #e1650f;
+    --color-indigo-700: #fdc28f;
+    --color-indigo-800: #fedcbd;
+}
+
+html[data-theme='ruby'] {
+    --color-panel: #1c1c20;
+    --color-slate-50: #131316;
+    --color-slate-100: #26262b;
+    --color-slate-200: #313137;
+    --color-slate-300: #3e3e45;
+    --color-slate-400: #6e6e78;
+    --color-slate-500: #97979f;
+    --color-slate-600: #b3b3ba;
+    --color-slate-700: #cdcdd2;
+    --color-slate-800: #e2e2e5;
+    --color-slate-900: #f3f3f5;
+    --color-slate-950: #0c0c0e;
+
+    --color-indigo-50: rgb(244 63 94 / 0.15);
+    --color-indigo-100: rgb(244 63 94 / 0.26);
+    --color-indigo-200: rgb(244 63 94 / 0.42);
+    --color-indigo-300: #fda4af;
+    --color-indigo-400: #fb7185;
+    --color-indigo-500: #f43f5e;
+    --color-indigo-600: #e11d48;
+    --color-indigo-700: #fda4b4;
+    --color-indigo-800: #fecdd5;
+}
+
+/* The one light theme: status colours go back to their usual light-mode shades. */
+html[data-theme='daylight'] {
+    color-scheme: light;
+
+    --color-panel: #ffffff;
+    --color-slate-50: #f6f7f9;
+    --color-slate-100: #eff1f4;
+    --color-slate-200: #e3e6eb;
+    --color-slate-300: #d1d6de;
+    --color-slate-400: #9aa3b2;
+    --color-slate-500: #6b7485;
+    --color-slate-600: #4d5566;
+    --color-slate-700: #363d4b;
+    --color-slate-800: #232935;
+    --color-slate-900: #121722;
+    --color-slate-950: #ffffff;
+
+    --color-indigo-50: #eff6ff;
+    --color-indigo-100: #dbeafe;
+    --color-indigo-200: #bfdbfe;
+    --color-indigo-300: #93c5fd;
+    --color-indigo-400: #3b82f6;
+    --color-indigo-500: #3b82f6;
+    --color-indigo-600: #2563eb;
+    --color-indigo-700: #1d4ed8;
+    --color-indigo-800: #1e40af;
+
+    --color-blue-50: #eff6ff;
+    --color-blue-100: #dbeafe;
+    --color-blue-200: #bfdbfe;
+    --color-blue-600: #2563eb;
+    --color-blue-700: #1d4ed8;
+    --color-sky-50: #f0f9ff;
+    --color-sky-600: #0284c7;
+    --color-sky-700: #0369a1;
+
+    --color-emerald-50: #ecfdf5;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-200: #a7f3d0;
+    --color-emerald-400: #059669;
+    --color-emerald-500: #10b981;
+    --color-emerald-600: #059669;
+    --color-emerald-700: #047857;
+    --color-emerald-800: #065f46;
+
+    --color-amber-50: #fffbeb;
+    --color-amber-100: #fef3c7;
+    --color-amber-200: #fde68a;
+    --color-amber-500: #f59e0b;
+    --color-amber-600: #d97706;
+    --color-amber-700: #b45309;
+    --color-amber-800: #92400e;
+
+    --color-red-50: #fef2f2;
+    --color-red-100: #fee2e2;
+    --color-red-200: #fecaca;
+    --color-red-400: #dc2626;
+    --color-red-600: #dc2626;
+    --color-red-700: #b91c1c;
+    --color-red-800: #991b1b;
+
+    --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.06);
+    --shadow-lift: 0 12px 32px -8px rgb(16 24 40 / 0.18);
+}
+
+/* Paper: receipts on screen, and everything when printed, stay black on white. */
+.paper {
+    --color-panel: #ffffff;
+    --color-slate-50: #fafafa;
+    --color-slate-100: #f4f4f5;
+    --color-slate-200: #e4e4e7;
+    --color-slate-300: #d4d4d8;
+    --color-slate-400: #a1a1aa;
+    --color-slate-500: #71717a;
+    --color-slate-600: #52525b;
+    --color-slate-700: #3f3f46;
+    --color-slate-800: #27272a;
+    --color-slate-900: #18181b;
+    --color-slate-950: #09090b;
+    color: #18181b;
+}
+
+@media print {
+    :root {
+        --color-panel: #ffffff;
+        --color-slate-50: #ffffff;
+        --color-slate-100: #f4f4f5;
+        --color-slate-200: #e4e4e7;
+        --color-slate-300: #d4d4d8;
+        --color-slate-400: #a1a1aa;
+        --color-slate-500: #71717a;
+        --color-slate-600: #52525b;
+        --color-slate-700: #3f3f46;
+        --color-slate-800: #27272a;
+        --color-slate-900: #000000;
+        --color-slate-950: #000000;
+    }
+
+    @page {
+        margin: 6mm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    ::selection {
+        background: var(--color-indigo-200);
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-slate-300) transparent;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-lg border border-slate-200 bg-panel shadow-soft;
+    }
+
+    .input {
+        @apply block h-9 w-full rounded-md border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none disabled:opacity-60;
+    }
+
+    textarea.input {
+        @apply h-auto py-2;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-slate-600;
+    }
+
+    .field-error {
+        @apply mt-1.5 text-xs font-medium text-red-400;
+    }
+
+    /* Raised navy buttons, like hardware keys on a till. */
+    .btn {
+        @apply inline-flex h-9 items-center justify-center gap-2 rounded-md border border-slate-300/70 bg-slate-100 px-3.5 text-sm font-medium whitespace-nowrap text-slate-800 shadow-soft transition-colors select-none hover:border-slate-300 hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-indigo-500/40 focus-visible:outline-none active:translate-y-px disabled:pointer-events-none disabled:opacity-45;
+    }
+
+    .btn-primary {
+        @apply border-indigo-600 bg-indigo-600 text-white hover:border-indigo-500 hover:bg-indigo-500;
+    }
+
+    .btn-success {
+        @apply border-emerald-600 bg-emerald-600 text-white hover:border-emerald-500 hover:bg-emerald-500;
+    }
+
+    .btn-danger {
+        @apply text-red-400 hover:bg-red-50;
+    }
+
+    .btn-ghost {
+        @apply border-transparent bg-transparent shadow-none hover:border-transparent hover:bg-slate-100;
+    }
+
+    .btn-sm {
+        @apply h-8 gap-1.5 px-2.5 text-xs;
+    }
+
+    .btn-lg {
+        @apply h-11 px-5 text-base;
+    }
+
+    .chip {
+        @apply inline-flex h-8 items-center gap-2 rounded-md border border-slate-200 bg-slate-100 px-3 text-sm font-medium whitespace-nowrap text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900;
+    }
+
+    .chip-active {
+        @apply border-indigo-600 bg-indigo-600 text-white hover:border-indigo-600 hover:text-white;
+    }
+
+    .table {
+        @apply w-full text-left text-sm;
+    }
+
+    /* Cells stay on one line; narrow screens scroll the table sideways instead. */
+    .table thead th {
+        @apply border-b border-slate-200 bg-slate-100 px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-slate-600;
+    }
+
+    .table tbody td {
+        @apply border-b border-slate-200/70 px-4 py-3 whitespace-nowrap text-slate-700;
+    }
+
+    .table tbody tr {
+        @apply transition-colors hover:bg-slate-100/50;
+    }
+
+    .table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .kbd {
+        @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-slate-300 bg-slate-100 px-1 font-sans text-[11px] font-medium text-slate-600;
+    }
+}
+
+/* Compact number boxes (cart qty/price) without the up/down arrows. */
+input.no-spin {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+input.no-spin::-webkit-inner-spin-button,
+input.no-spin::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
